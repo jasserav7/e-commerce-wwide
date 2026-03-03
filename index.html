@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WWIDEMARKET — Productos premium y estrategia de marca global. Identidad Global, Estilo Elevado.">
+  <title>WWIDEMARKET — Identidad Global</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       CURSOR PERSONALIZADO
+  ════════════════════════════════ -->
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ════════════════════════════════
+       NOTIFICACIÓN TOAST
+  ════════════════════════════════ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ════════════════════════════════
+       NAVEGACIÓN MÓVIL
+  ════════════════════════════════ -->
+  <div class="mob-nav" id="mobNav">
+    <button class="mob-close" onclick="closeMob()">&#x2715;</button>
+    <a href="#home"          onclick="closeMob()">Inicio</a>
+    <a href="#about"         onclick="closeMob()">Nosotros</a>
+    <a href="#collections"   onclick="closeMob()">Colecciones</a>
+    <a href="#customization" onclick="closeMob()">Personalizar</a>
+    <a href="#strategy"      onclick="closeMob()">Global</a>
+    <a href="#shop"          onclick="closeMob()">Tienda</a>
+    <a href="#contact"       onclick="closeMob()">Contacto</a>
+  </div>
+
+  <!-- ════════════════════════════════
+       CARRITO LATERAL
+  ════════════════════════════════ -->
+  <div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
+
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cd-head">
+      <span class="cd-title">Tu Selección</span>
+      <button class="cd-close" onclick="closeCart()">&#x2715;</button>
+    </div>
+    <div class="cd-body" id="cdBody">
+      <div class="cd-empty">&#8212; Tu carrito está vacío &#8212;</div>
+    </div>
+    <div class="cd-foot" id="cdFoot" style="display: none;">
+      <div class="cd-total">
+        <span class="cd-total-lbl">Total</span>
+        <span class="cd-total-val" id="cdTotalVal">$0</span>
+      </div>
+      <button class="cd-checkout-btn">Finalizar Compra &#8212; Envío Internacional</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       NAVEGACIÓN
+  ════════════════════════════════ -->
+  <nav id="nav">
+    <a href="#home" class="nav-logo">WW<em>IDEMARKET</em></a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#collections">Colecciones</a></li>
+      <li><a href="#customization">Personalizar</a></li>
+      <li><a href="#strategy">Estrategia Global</a></li>
+      <li><a href="#shop">Tienda</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+
+    <div class="nav-utils">
+      <!-- ES / COP seleccionado por defecto -->
+      <select class="lang-sel" onchange="changeLang(this.value)">
+        <option value="COP" selected>&#127760; ES / COP</option>
+        <option value="USD">&#127760; EN / USD</option>
+        <option value="EUR">&#127760; FR / EUR</option>
+        <option value="GBP">&#127760; UK / GBP</option>
+        <option value="JPY">&#127760; JP / JPY</option>
+        <option value="AED">&#127760; AE / AED</option>
+        <option value="BRL">&#127760; BR / BRL</option>
+      </select>
+
+      <button class="cart-trigger" onclick="openCart()">
+        Carrito
+        <span class="cart-ct" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <button class="nav-ham" onclick="openMob()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════
+       HERO
+  ════════════════════════════════ -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-bg"></div>
+
+    <div class="hero-c">
+      <div class="hero-badge">Identidad Global, Estilo Elevado</div>
+
+      <h1 class="hero-h1">
+        <span>Viste Tu</span>
+        <span class="accent">Mundo</span>
+      </h1>
+
+      <p class="hero-sub">
+        Productos premium diseñados para las mentes globales. Donde la inteligencia
+        cultural se encuentra con la artesanía impecable &#8212; y tu marca conquista
+        cada mercado del planeta.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#shop"          class="btn-gold">Explorar la Tienda</a>
+        <a href="#customization" class="btn-ghost">Diseña Sin Fronteras</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-ind">
+      <span>Descubrir</span>
+      <div class="scroll-bar"></div>
+    </div>
+
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span class="mq-item">IDENTIDAD GLOBAL</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">ESTILO ELEVADO</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">DISEÑA SIN FRONTERAS</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">VISTE TU MARCA EN TODO EL MUNDO</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">CREA TU IDENTIDAD GLOBAL</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">120+ PAÍSES</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">ARTESANIA PREMIUM</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">IDENTIDAD GLOBAL</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">ESTILO ELEVADO</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">DISEÑA SIN FRONTERAS</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">VISTE TU MARCA EN TODO EL MUNDO</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">CREA TU IDENTIDAD GLOBAL</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">120+ PAÍSES</span><span class="mq-sep"> &#9670; </span>
+        <span class="mq-item">ARTESANIA PREMIUM</span><span class="mq-sep"> &#9670; </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       NOSOTROS
+  ════════════════════════════════ -->
+  <section id="about">
+    <div class="about-visual reveal-l">
+      <div class="about-card-main"></div>
+      <div class="about-badge-box">
+        <div class="ab-num">120+</div>
+        <div class="ab-lbl">Países Alcanzados</div>
+      </div>
+    </div>
+
+    <div class="about-txt reveal-r">
+      <div class="sec-label">Nuestra Historia</div>
+      <h2 class="sec-title">
+        Más Que una Marca &#8212;<br>
+        Un <em>Movimiento</em> Global
+      </h2>
+      <div class="gold-rule"></div>
+
+      <p>
+        WWIDEMARKET nació de una convicción singular: que la identidad de una marca debe
+        trascender fronteras. Existimos en la intersección precisa entre artesanía premium,
+        inteligencia cultural y ambición global sin límites.
+      </p>
+      <p>
+        Diseñamos y curamos productos físicos extraordinarios &#8212; desde prendas de corte
+        preciso hasta piezas de colección de edición limitada &#8212; que llevan historias de
+        marca a través de los continentes. Cada hilo, cada silueta, cada detalle es
+        intencional: concebido con una visión global y un corazón profundamente local.
+      </p>
+      <p>
+        Nuestra misión es ayudar a las marcas a hablar un lenguaje universal de calidad
+        y exclusividad, honrando los matices culturales de cada mercado que conquistan.
+        A esto le llamamos <em>Glocalización</em> &#8212; y es nuestra obsesión.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="n">120+</div>
+          <div class="l">Países</div>
+        </div>
+        <div class="stat-item">
+          <div class="n">500+</div>
+          <div class="l">Marcas Aliadas</div>
+        </div>
+        <div class="stat-item">
+          <div class="n">1M+</div>
+          <div class="l">Unidades Enviadas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       COLECCIONES
+  ════════════════════════════════ -->
+  <section id="collections">
+    <div class="col-hdr reveal">
+      <div>
+        <div class="sec-label">Líneas Premium</div>
+        <h2 class="sec-title">Las <em>Colecciones</em></h2>
+      </div>
+      <a href="#shop" class="btn-ghost">Ver Todos los Productos</a>
+    </div>
+
+    <div class="cat-nav">
+      <button class="cat-btn on"  onclick="filterCat(this, 'all')">Todos</button>
+      <button class="cat-btn"     onclick="filterCat(this, 'tshirts')">Camisetas</button>
+      <button class="cat-btn"     onclick="filterCat(this, 'caps')">Gorras</button>
+      <button class="cat-btn"     onclick="filterCat(this, 'plush')">Peluches y Figuras</button>
+      <button class="cat-btn"     onclick="filterCat(this, 'accessories')">Accesorios</button>
+    </div>
+
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <!-- ════════════════════════════════
+       ESTUDIO DE PERSONALIZACIÓN
+  ════════════════════════════════ -->
+  <section id="customization">
+
+    <div class="studio-preview reveal-l">
+      <div class="tshirt-wrap">
+        <svg class="tshirt-svg" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vista previa de camiseta">
+          <path
+            class="tshirt-body"
+            id="tshirtPath"
+            d="M60 10 L0 80 L50 100 L50 300 L250 300 L250 100 L300 80 L240 10
+               C240 10 210 50 150 50 C90 50 60 10 60 10Z"
+            fill="#1e1e1e"
+            stroke="rgba(200,169,110,.2)"
+            stroke-width="1"
+          />
+          <text x="150" y="185" text-anchor="middle" id="tshirtTxt"
+            font-family="Cinzel, serif" font-size="11" fill="#c8a96e" letter-spacing="3">WWIDEMARKET</text>
+          <text x="150" y="205" text-anchor="middle"
+            font-family="Cinzel, serif" font-size="8" fill="rgba(200,169,110,.5)" letter-spacing="4">&#9670; GLOBAL &#9670;</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="studio-controls reveal-r">
+      <div class="sec-label">Estudio en Vivo</div>
+      <h2 class="sec-title">
+        Crea Tu<br>
+        <em>Identidad</em> Global
+      </h2>
+      <div class="gold-rule"></div>
+
+      <div>
+        <label class="ctrl-lbl">Elige el Color</label>
+        <div class="swatches">
+          <div class="sw on" style="background:#1e1e1e" onclick="setColor('#1e1e1e',this)" title="Onix"></div>
+          <div class="sw"    style="background:#f4f1ec" onclick="setColor('#f4f1ec',this)" title="Marfil"></div>
+          <div class="sw"    style="background:#c8a96e" onclick="setColor('#c8a96e',this)" title="Dorado"></div>
+          <div class="sw"    style="background:#2d3436" onclick="setColor('#2d3436',this)" title="Grafito"></div>
+          <div class="sw"    style="background:#b2bec3" onclick="setColor('#b2bec3',this)" title="Plata"></div>
+          <div class="sw"    style="background:#d4c4a8" onclick="setColor('#d4c4a8',this)" title="Arena"></div>
+          <div class="sw"    style="background:#3d0000" onclick="setColor('#3d0000',this)" title="Burdeos"></div>
+          <div class="sw"    style="background:#001e3c" onclick="setColor('#001e3c',this)" title="Marino"></div>
+        </div>
+      </div>
+
+      <div>
+        <label class="ctrl-lbl">Selecciona la Talla</label>
+        <div class="size-row">
+          <button class="sz-btn"    onclick="setSize(this)">XS</button>
+          <button class="sz-btn on" onclick="setSize(this)">S</button>
+          <button class="sz-btn"    onclick="setSize(this)">M</button>
+          <button class="sz-btn"    onclick="setSize(this)">L</button>
+          <button class="sz-btn"    onclick="setSize(this)">XL</button>
+          <button class="sz-btn"    onclick="setSize(this)">XXL</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="ctrl-lbl">Tu Marca / Texto</label>
+        <input
+          type="text"
+          class="custom-input"
+          id="customTxt"
+          placeholder="Escribe el nombre de tu marca..."
+          maxlength="18"
+          oninput="updatePreviewText(this.value)"
+        >
+      </div>
+
+      <button class="btn-gold" onclick="addCustom()">
+        Agregar diseño Personalizado &#8212; <span id="customPrice">$0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       ESTRATEGIA GLOBAL
+  ════════════════════════════════ -->
+  <section id="strategy">
+    <div class="strat-hdr reveal">
+      <div class="sec-label" style="justify-content:center">
+        <span>Inteligencia Internacional</span>
+      </div>
+      <h2 class="sec-title">Diseñado para<br>Cada <em>Mercado</em></h2>
+      <div class="gold-rule" style="margin:28px auto"></div>
+      <p>
+        Creemos que las marcas globales requieren inteligencia local. Nuestra metodología
+        integra conocimiento cultural, segmentación psicográfica y análisis de tendencias
+        en tiempo real para posicionar cada producto con la máxima resonancia &#8212;
+        dondequiera que llegue en el mundo.
+      </p>
+    </div>
+
+    <div class="strat-grid reveal">
+      <div class="strat-card">
+        <div class="strat-num">01</div>
+        <div class="strat-icon">&#127760;</div>
+        <h3>Estrategia de Glocalización</h3>
+        <p>Mantenemos una identidad de marca global cohesiva mientras realizamos adaptaciones locales precisas. Colores, motivos, mensajes y tallas se ajustan por mercado, garantizando atractivo universal sin puntos ciegos culturales.</p>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">02</div>
+        <div class="strat-icon">&#127919;</div>
+        <h3>Segmentación Internacional</h3>
+        <p>Nuestros productos están diseñados para segmentos psicográficos especificos en Asia-Pacífico, Américas, EMEA y Oriente Medio. Estudiamos la intención de compra y los detonadores aspiracionales en cada región.</p>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">03</div>
+        <div class="strat-icon">&#10022;</div>
+        <h3>Colaboraciones Exclusivas</h3>
+        <p>Nos asociamos con creativos, artistas e influencers culturales de renombre internacional para colecciones cápsula de edición limitada que generan prestigio, escasez y deseo en todos los mercados activos.</p>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">04</div>
+        <div class="strat-icon">&#128202;</div>
+        <h3>Inteligencia de Tendencias</h3>
+        <p>Nuestro equipo rastrea tendencias macro y micro en moda, streetwear, lujo y lifestyle en tiempo real &#8212; asegurando que nuestros productos siempre estén al pulso del deseo global del consumidor.</p>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">05</div>
+        <div class="strat-icon">&#129309;</div>
+        <h3>Soporte para Expansión</h3>
+        <p>Más allá de los productos, ofrecemos consultoría estrategica para marcas que ingresan a nuevos mercados: desde posicionamiento y arquitectura de precios hasta canales de distribución y cumplimiento cultural.</p>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">06</div>
+        <div class="strat-icon">&#127942;</div>
+        <h3>Red de Distribución Premium</h3>
+        <p>Hemos construido una red exclusiva de minoristas de lujo, tiendas concepto y canales directos al consumidor en seis continentes &#8212; garantizando una ubicación premium y una experiencia de marca sin compromisos.</p>
+      </div>
+    </div>
+
+    <div class="markets-belt reveal">
+      <div class="mkt">
+        <div class="mkt-flag">&#127464;&#127476;</div>
+        <div class="mkt-name">Colombia</div>
+        <div class="mkt-desc">Cultura vibrante, identidad audaz y conexión digital de vanguardia</div>
+      </div>
+      <div class="mkt">
+        <div class="mkt-flag">&#127482;&#127480;</div>
+        <div class="mkt-name">Américas</div>
+        <div class="mkt-desc">Streetwear de lujo con diversidad cultural en su núcleo</div>
+      </div>
+      <div class="mkt">
+        <div class="mkt-flag">&#127468;&#127463;</div>
+        <div class="mkt-name">Europa</div>
+        <div class="mkt-desc">Artesanía heredada con minimalismo contemporáneo</div>
+      </div>
+      <div class="mkt">
+        <div class="mkt-flag">&#127471;&#127477;</div>
+        <div class="mkt-name">Asia Pacífico</div>
+        <div class="mkt-desc">Precisión artesanal, cultura coleccionista, exclusividad limitada</div>
+      </div>
+      <div class="mkt">
+        <div class="mkt-flag">&#127462;&#127466;</div>
+        <div class="mkt-name">Oriente Medio</div>
+        <div class="mkt-desc">Ultra-premium, cultura del regalo, personalización a medida</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TIENDA
+  ════════════════════════════════ -->
+  <section id="shop">
+    <div class="shop-hdr reveal">
+      <div>
+        <div class="sec-label">E-Commerce</div>
+        <h2 class="sec-title">La <em>Tienda</em></h2>
+      </div>
+      <div class="filters">
+        <button class="flt-btn on" onclick="setFilter(this,'all')">Todos</button>
+        <button class="flt-btn"    onclick="setFilter(this,'new')">Nuevos</button>
+        <button class="flt-btn"    onclick="setFilter(this,'limited')">Limitados</button>
+        <button class="flt-btn"    onclick="setFilter(this,'collab')">Collab</button>
+      </div>
+    </div>
+    <div class="shop-mosaic reveal" id="shopMosaic"></div>
+  </section>
+
+  <!-- ════════════════════════════════
+       CAMPANA DE LANZAMIENTO
+  ════════════════════════════════ -->
+  <section id="campaign">
+    <div class="camp-inner">
+
+      <div class="camp-left reveal-l">
+        <div class="sec-label">Iniciativa de Lanzamiento 2025</div>
+        <h2 class="sec-title">
+          La Campaña<br>
+          de Expansión<br>
+          Global
+        </h2>
+        <div class="gold-rule"></div>
+        <p class="camp-desc">
+          Nuestro lanzamiento mundial inaugural se activa simultáneamente en 30 mercados
+          clave &#8212; un momento cultural sincronizado diseñado para presentar WWIDEMARKET
+          al escenario global con máximo impacto, exclusividad y prestigio.
+        </p>
+        <a href="#contact" class="camp-cta">Se Nuestro Aliado</a>
+      </div>
+
+      <div class="camp-cards reveal-r">
+        <div class="camp-card">
+          <div class="cc-icon">&#127917;</div>
+          <h4>Red de Influencers</h4>
+          <p>Más de 200 creadores tier-1 globales en moda, cultura y lifestyle &#8212; lanzamientos simultáneos en cada zona horaria.</p>
+        </div>
+        <div class="camp-card">
+          <div class="cc-icon">&#127963;&#65039;</div>
+          <h4>Pop-Up Experiences</h4>
+          <p>Instalaciones físicas inmersivas en NYC, Londres, Tokio, Dubai y Sao Paulo durante el trimestre de lanzamiento.</p>
+        </div>
+        <div class="camp-card">
+          <div class="cc-icon">&#127912;</div>
+          <h4>Collabs de diseñadores</h4>
+          <p>5 colecciones cápsula exclusivas co-diseñadas con directores creativos y artistas de reconocimiento internacional.</p>
+        </div>
+        <div class="camp-card">
+          <div class="cc-icon">&#128225;</div>
+          <h4>Activación Digital</h4>
+          <p>Personalización con IA, medios pagados globales y construcción orgánica de comunidad en todas las plataformas clave.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       CONTACTO
+  ════════════════════════════════ -->
+  <section id="contact">
+
+    <div class="contact-info reveal-l">
+      <div class="sec-label">Contáctanos</div>
+      <h2 class="sec-title">
+        Construyamos<br>
+        Algo <em>Global</em>
+      </h2>
+      <div class="gold-rule"></div>
+      <p>
+        Ya sea que seas una marca buscando expansión internacional, un minorista
+        interesado en nuestras colecciones, o un creador listo para colaborar &#8212;
+        nos encantaría escuchar tu historia. Cada gran marca global comienza
+        con una conversación.
+      </p>
+
+      <div class="c-items">
+        <div class="c-item">
+          <span class="c-item-lbl">Estudio</span>
+          <span class="c-item-val">Sede Creativa Global<br>Disponibles en Todo el Mundo</span>
+        </div>
+        <div class="c-item">
+          <span class="c-item-lbl">Email</span>
+          <span class="c-item-val">
+            hola@wwidemarket.com<br>
+            prensa@wwidemarket.com
+          </span>
+        </div>
+        <div class="c-item">
+          <span class="c-item-lbl">Redes</span>
+          <span class="c-item-val">@wwidemarket &#8212; Todas las Plataformas</span>
+        </div>
+        <div class="c-item">
+          <span class="c-item-lbl">Envíos</span>
+          <span class="c-item-val">
+            Internacional &#8212; 120+ Países<br>
+            Exprés y Estándar Disponibles
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-r">
+      <form class="c-form" onsubmit="handleForm(event)">
+        <div class="f-row">
+          <div class="f-group">
+            <label for="firstName">Nombre</label>
+            <input id="firstName" type="text" placeholder="Santiago" required>
+          </div>
+          <div class="f-group">
+            <label for="lastName">Apellido</label>
+            <input id="lastName" type="text" placeholder="Rodriguez" required>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="email">Correo Electrónico</label>
+          <input id="email" type="email" placeholder="hola@tumarca.com" required>
+        </div>
+
+        <div class="f-group">
+          <label for="inquiry">Tipo de Consulta</label>
+          <select id="inquiry" required>
+            <option value="">Selecciona el tipo de consulta</option>
+            <option>Alianza de Marca</option>
+            <option>Mayorista / Distribución</option>
+            <option>Productos Personalizados</option>
+            <option>Colaboración Creativa</option>
+            <option>Prensa y Medios</option>
+            <option>Consulta General</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label for="country">País / Región</label>
+          <input id="country" type="text" placeholder="Tu pais">
+        </div>
+
+        <div class="f-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" placeholder="Cuéntanos sobre tu marca y tus ambiciones globales..."></textarea>
+        </div>
+
+        <button type="submit" class="f-submit">Enviar Mensaje</button>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════
+       PIE DE PAGINA
+  ════════════════════════════════ -->
+  <footer>
+    <div class="foot-top">
+      <div>
+        <span class="foot-brand">WW<em>IDEMARKET</em></span>
+        <p class="foot-desc">
+          Identidad Global, Estilo Elevado. Productos premium y estrategias para marcas
+          que piensan más allá de las fronteras. Conectando culturas a través del lenguaje
+          universal del diseño excepcional y la artesanía de clase mundial.
+        </p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#collections">Colecciones</a></li>
+          <li><a href="#customization">Personalizar</a></li>
+          <li><a href="#strategy">Estrategia Global</a></li>
+          <li><a href="#shop">Tienda</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Internacionalización de Marca</a></li>
+          <li><a href="#">Merchandising a Medida</a></li>
+          <li><a href="#">Estrategia de Entrada</a></li>
+          <li><a href="#">Colaboraciones Creativas</a></li>
+          <li><a href="#">Venta al Mayor</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#">Envíos Internacionales</a></li>
+          <li><a href="#">Política de Devoluciones</a></li>
+          <li><a href="#">Guía de Tallas</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <span class="foot-copy">&#169; 2025 WWIDEMARKET. Todos los derechos reservados. Diseñado para el mundo.</span>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript (diferido, carga después del DOM) -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
